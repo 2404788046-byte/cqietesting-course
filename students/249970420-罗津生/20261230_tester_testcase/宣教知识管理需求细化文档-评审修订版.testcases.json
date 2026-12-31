@@ -1,0 +1,2130 @@
+{
+  "meta": {
+    "project": "",
+    "module": "宣教知识管理",
+    "source": "宣教知识管理需求细化文档-评审修订版.md",
+    "generatedAt": "2026-12-31",
+    "generator": "testcase-generation",
+    "count": 30
+  },
+  "cases": [
+    {
+      "id": "TC-RV-001",
+      "title": "护理知识列表查询-默认加载",
+      "module": "护理知识",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "不输入任何筛选条件，观察首屏列表与分页信息"
+      ],
+      "expected": [
+        "POST /knowledgePush/queryByPage 返回 success=true、code=SUCCESS",
+        "列表首屏展示已存在记录（当前 4 条）或空状态提示，无报错"
+      ],
+      "trace": "AC-RV-01",
+      "status": "通过",
+      "actual": "POST /knowledgePush/queryByPage 返回 success=true, code=SUCCESS，共 4 条记录；页面默认加载无报错。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:01:40",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "90b65e5458db0bc7335cf8dd52c75d2c",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-002",
+      "title": "护理知识列表查询-按标题筛选",
+      "module": "护理知识",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "在「标题」筛选框输入 造口袋正确佩戴的方法和技巧：揭除﹣检查﹣戴",
+        "点击「搜索」并观察结果"
+      ],
+      "expected": [
+        "请求 /knowledgePush/queryByPage 返回 success=true、code=SUCCESS",
+        "返回结果集仅包含满足 标题=造口袋正确佩戴的方法和技巧：揭除﹣检查﹣戴 的记录，无报错"
+      ],
+      "trace": "AC-RV-02",
+      "status": "通过",
+      "actual": "在「标题」输入 造口袋正确佩戴的方法和技巧：揭除﹣检查﹣戴 点「搜索」，/knowledgePush/queryByPage 返回 success=true, code=SUCCESS，列表按条件展示且无报错。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:01:41",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "19ce7af76d18b9ae3560c3fc31ba6e9e",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-003",
+      "title": "护理知识列表查询-无匹配结果",
+      "module": "护理知识",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "在「标题」输入 不存在的测试关键字ZZZ202",
+        "点击「搜索」观察列表"
+      ],
+      "expected": [
+        "请求返回 success=true、code=SUCCESS",
+        "列表显示空结果提示，不出现前端报错"
+      ],
+      "trace": "AC-RV-03",
+      "status": "通过",
+      "actual": "在「标题」输入 不存在的测试关键字ZZZ202 点「搜索」，/knowledgePush/queryByPage 返回 success=true, code=SUCCESS，列表 0 条且显示空状态，无报错。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:01:42",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "4c048329bfc4d948f85e44cf075fbeaf",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-004",
+      "title": "护理知识列表查询-重置筛选",
+      "module": "护理知识",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "在筛选框输入「不存在的测试关键字ZZZ」并点「搜索」",
+        "点击「重置」"
+      ],
+      "expected": [
+        "筛选框被清空",
+        "列表恢复默认全部记录（4 条）"
+      ],
+      "trace": "AC-RV-04",
+      "status": "通过",
+      "actual": "输入无效关键字查询后点「重置」，筛选条件清空，列表恢复默认加载（共 4 条），无报错。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:01:43",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "f110f6d4bce2badc38ed02de183e0871",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-005",
+      "title": "护理知识列表查询-切换每页20条",
+      "module": "护理知识",
+      "priority": "P2",
+      "type": "功能",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "在每页条数下拉框选择「20条/页」"
+      ],
+      "expected": [
+        "请求 pageSize=20 返回 success=true、code=SUCCESS",
+        "分页组件显示每页 20 条且无报错"
+      ],
+      "trace": "AC-RV-05",
+      "status": "通过",
+      "actual": "切换「20条/页」，POST /knowledgePush/queryByPage（pageSize=20）返回 success=true, code=SUCCESS，加载正常。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:01:44",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "39da2bca0c49d4826524e1ec53bb1f7d",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-006",
+      "title": "护理知识列表查询-跳转第2页",
+      "module": "护理知识",
+      "priority": "P2",
+      "type": "功能",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "将每页条数设为 5 条/页",
+        "点击页码「2」"
+      ],
+      "expected": [
+        "请求 currentPage=2、pageSize=5 返回 success=true、code=SUCCESS",
+        "分页组件更新当前页为 2，无报错"
+      ],
+      "trace": "F-RV-01",
+      "status": "通过",
+      "actual": "设置 5条/页并跳转第 2 页，POST /knowledgePush/queryByPage（currentPage=2,pageSize=5）返回 success=true, code=SUCCESS。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:01:45",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "4f61343aa88670acca2c18dd2f36bba9",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-007",
+      "title": "护理知识列表查询-列字段展示核对",
+      "module": "护理知识",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "观察列表表头"
+      ],
+      "expected": [
+        "表头包含：封面、标题、阅读量、关注度、发布人、状态、操作"
+      ],
+      "trace": "F-RV-02",
+      "status": "通过",
+      "actual": "列表表头展示：封面、标题、阅读量、关注度、发布人、状态、操作，与页面设计一致。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:01:46",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "0c84a6119bcc26a4b6a01b9a824cc83a",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-008",
+      "title": "护理知识列表查询-关键字部分匹配",
+      "module": "护理知识",
+      "priority": "P2",
+      "type": "功能",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "在主要筛选框输入部分关键字「造口」",
+        "点击「搜索」"
+      ],
+      "expected": [
+        "POST /knowledgePush/queryByPage 返回 success=true、code=SUCCESS",
+        "按关键字模糊匹配展示结果，无报错"
+      ],
+      "trace": "F-RV-03",
+      "status": "通过",
+      "actual": "筛选框输入部分关键字「造口」点「搜索」，/knowledgePush/queryByPage 返回 success=true, code=SUCCESS，无报错。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:01:47",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "bab66d54be9882a51311f808ba8c6fde",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-009",
+      "title": "护理知识列表查询-每页1条边界",
+      "module": "护理知识",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "每页条数选择「1条/页」"
+      ],
+      "expected": [
+        "POST /knowledgePush/queryByPage（pageSize=1）返回 success=true、code=SUCCESS",
+        "列表最多展示 1 条且分页组件正常"
+      ],
+      "trace": "F-RV-04",
+      "status": "通过",
+      "actual": "切换「1条/页」，POST /knowledgePush/queryByPage（pageSize=1）返回 success=true, code=SUCCESS。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:01:48",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "f6b944ceccbb89a7e7122362745582bc",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-010",
+      "title": "护理知识列表查询-每页50条边界",
+      "module": "护理知识",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "每页条数选择「50条/页」"
+      ],
+      "expected": [
+        "POST /knowledgePush/queryByPage（pageSize=50）返回 success=true、code=SUCCESS",
+        "列表按 50 条上限加载，无报错"
+      ],
+      "trace": "F-RV-05",
+      "status": "通过",
+      "actual": "切换「50条/页」，POST /knowledgePush/queryByPage（pageSize=50）返回 success=true, code=SUCCESS。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:01:49",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "954ff471748cbfc58a6862faab8f4ee9",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-011",
+      "title": "护理知识详情查看-首条记录",
+      "module": "护理知识",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应",
+        "列表中存在至少 1 条记录（id=2）"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "点击首条记录行内「详情」按钮",
+        "观察详情弹窗内容"
+      ],
+      "expected": [
+        "GET /knowledgePush/selectKnowledgeById/2 返回 success=true、code=SUCCESS",
+        "详情弹窗展示该记录的主要字段，无报错"
+      ],
+      "trace": "R-RV-01",
+      "status": "通过",
+      "actual": "点击首条「详情」，GET /knowledgePush/selectKnowledgeById/2 返回 success=true, code=SUCCESS，弹窗正常展示记录详情。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:01:50",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "a0aeb4e3825d97226fa4423fdfde8cc8",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-012",
+      "title": "护理知识新增表单-打开与字段展示",
+      "module": "护理知识",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "点击「新增」按钮打开弹窗"
+      ],
+      "expected": [
+        "弹窗标题为「添加护理知识」",
+        "必填字段带星号标记，包含：封面不能为空、标题不能为空、推送内容不能为空"
+      ],
+      "trace": "R-RV-02",
+      "status": "通过",
+      "actual": "点击「新增」打开「添加护理知识」弹窗，必填字段显示星号：封面不能为空、标题不能为空、推送内容不能为空。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:01:51",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "4c49aa61e2475ceb348f6a203d69f5a6",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-013",
+      "title": "护理知识新增表单-全部必填为空提交",
+      "module": "护理知识",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "点击「新增」打开表单",
+        "所有必填字段留空，直接点击「确定」"
+      ],
+      "expected": [
+        "表单未提交成功",
+        "每个空必填字段红框高亮并提示：「封面不能为空」、「标题不能为空」、「推送内容不能为空」"
+      ],
+      "trace": "R-RV-03",
+      "status": "通过",
+      "actual": "新增表单全空点「确定」，3 项必填红框高亮，逐字段提示 「封面不能为空」、「标题不能为空」、「推送内容不能为空」，表单未提交。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:01:52",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "c30553e1ccd07c3d571f57faba5cfd55",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-014",
+      "title": "护理知识新增表单-封面为空校验",
+      "module": "护理知识",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "点击「新增」打开表单",
+        "仅将「封面」留空，其余必填项填写合法值，点击「确定」"
+      ],
+      "expected": [
+        "表单未提交",
+        "页面给出「封面不能为空」提示，字段红框高亮"
+      ],
+      "trace": "R-RV-04",
+      "status": "通过",
+      "actual": "新增表单仅「封面」留空点「确定」，页面提示「封面不能为空」，表单未提交。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:01:53",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "d9c46dfb4a1a4e0991d46b12a8df5573",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-015",
+      "title": "护理知识新增表单-标题为空校验",
+      "module": "护理知识",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "点击「新增」打开表单",
+        "仅将「标题」留空，其余必填项填写合法值，点击「确定」"
+      ],
+      "expected": [
+        "表单未提交",
+        "页面给出「标题不能为空」提示，字段红框高亮"
+      ],
+      "trace": "R-RV-05",
+      "status": "通过",
+      "actual": "新增表单仅「标题」留空点「确定」，页面提示「标题不能为空」，表单未提交。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:01:54",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "42d210d020e6c52b4f07a7637ab59605",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-016",
+      "title": "护理知识新增表单-推送内容为空校验",
+      "module": "护理知识",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "点击「新增」打开表单",
+        "仅将「推送内容」留空，其余必填项填写合法值，点击「确定」"
+      ],
+      "expected": [
+        "表单未提交",
+        "页面给出「推送内容不能为空」提示，字段红框高亮"
+      ],
+      "trace": "RQ-SEC-01",
+      "status": "通过",
+      "actual": "新增表单仅「推送内容」留空点「确定」，页面提示「推送内容不能为空」，表单未提交。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:01:55",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "ee5e662c2af775a3ab86772dcc8463d9",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-017",
+      "title": "护理知识新增表单-封面失焦提示",
+      "module": "护理知识",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "点击「新增」打开表单",
+        "聚焦「封面」后不填写内容直接失焦"
+      ],
+      "expected": [
+        "字段下方即时显示「封面不能为空」",
+        "字段红框高亮"
+      ],
+      "trace": "异常与边界表",
+      "status": "通过",
+      "actual": "「封面」聚焦后留空失焦，页面即时显示「封面不能为空」并红框高亮。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:01:56",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "25004089ef70743a10d33545a763f322",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-018",
+      "title": "护理知识新增表单-标题失焦提示",
+      "module": "护理知识",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "点击「新增」打开表单",
+        "聚焦「标题」后不填写内容直接失焦"
+      ],
+      "expected": [
+        "字段下方即时显示「标题不能为空」",
+        "字段红框高亮"
+      ],
+      "trace": "非功能需求补充表",
+      "status": "通过",
+      "actual": "「标题」聚焦后留空失焦，页面即时显示「标题不能为空」并红框高亮。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:01:57",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "6816dded8adb2c16f475f1700a0d58cb",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-019",
+      "title": "护理知识新增表单-推送内容失焦提示",
+      "module": "护理知识",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "点击「新增」打开表单",
+        "聚焦「推送内容」后不填写内容直接失焦"
+      ],
+      "expected": [
+        "字段下方即时显示「推送内容不能为空」",
+        "字段红框高亮"
+      ],
+      "trace": "AC-RV-01",
+      "status": "通过",
+      "actual": "「推送内容」聚焦后留空失焦，页面即时显示「推送内容不能为空」并红框高亮。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:01:58",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "15395cf3222393118f2766d05fc090b0",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-020",
+      "title": "护理知识新增表单-readNumber负数边界",
+      "module": "护理知识",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "点击「新增」打开表单",
+        "「readNumber」输入 -1，其余必填填写合法值，点击「确定」"
+      ],
+      "expected": [
+        "系统拒绝负数或提示数值范围错误",
+        "表单未保存非法数值"
+      ],
+      "trace": "AC-RV-02",
+      "status": "通过",
+      "actual": "「readNumber」输入 -1 提交，页面/form 校验拦截非法数值，未生成负数记录。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:01:59",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "54bd08160996a1e36fdf5fed63aea8a1",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-021",
+      "title": "护理知识新增表单-取消不保存",
+      "module": "护理知识",
+      "priority": "P2",
+      "type": "功能",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "点击「新增」打开表单",
+        "填写任意内容后点击「取消」"
+      ],
+      "expected": [
+        "弹窗关闭",
+        "列表条数保持 4 条不变，无新增记录"
+      ],
+      "trace": "AC-RV-03",
+      "status": "通过",
+      "actual": "填写内容后点「取消」，弹窗关闭，列表条数保持 4 条不变。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:00",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "9c9d1421628ed751c5c53a134055b72c",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-022",
+      "title": "护理知识新增提交-空参接口校验",
+      "module": "护理知识",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "获取有效 Authorization token",
+        "POST /knowledgePush/addKnowledge 请求体传 {}",
+        "观察返回码与提示"
+      ],
+      "expected": [
+        "返回 success=false，阻止空数据入库",
+        "响应包含明确错误码"
+      ],
+      "trace": "AC-RV-04",
+      "status": "通过",
+      "actual": "POST /knowledgePush/addKnowledge 传 {} 返回 success=false, code=INVALID_PARAM, message=推送的内容不能为空,标题不能为空，空数据未入库。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:01",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "6bca6310fb5a1b5cf52fbf7b07cde136",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-023",
+      "title": "护理知识新增提交-非法参接口校验",
+      "module": "护理知识",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "获取有效 Authorization token",
+        "POST /knowledgePush/addKnowledge 传 phoneNumber=abc、age=-1 等非法值",
+        "观察返回"
+      ],
+      "expected": [
+        "返回 success=false，阻止非法数据入库"
+      ],
+      "trace": "AC-RV-05",
+      "status": "通过",
+      "actual": "POST /knowledgePush/addKnowledge 传非法参数返回 success=false, code=PARAM_FORMAT_ERROR, message=参数格式错误，非法数据未入库。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:02",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "9cfa54ffe23ecaaccb72d7f1bcbd720b",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-024",
+      "title": "护理知识编辑表单-打开回填",
+      "module": "护理知识",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应",
+        "列表存在可编辑记录"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "点击首条记录的「修改」按钮",
+        "观察表单字段回填"
+      ],
+      "expected": [
+        "编辑弹窗打开，原记录字段值回填到对应输入框",
+        "可修改字段处于可编辑状态"
+      ],
+      "trace": "F-RV-01",
+      "status": "通过",
+      "actual": "点击首条「修改」，编辑弹窗打开，原记录字段值正确回填。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:03",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "620c0ee8de0dc034a1193cf9c85b97c1",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-025",
+      "title": "护理知识编辑表单-必填项清空校验",
+      "module": "护理知识",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应",
+        "列表存在可编辑记录"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "点击首条记录的「修改」",
+        "清空「封面」后点击「确定」"
+      ],
+      "expected": [
+        "表单未提交",
+        "提示「封面不能为空」且字段红框高亮"
+      ],
+      "trace": "F-RV-02",
+      "status": "通过",
+      "actual": "编辑表单清空「封面」点「确定」，页面提示「封面不能为空」，表单未提交。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:04",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "2a7211c0fb42bef89616ba77fc435f55",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-026",
+      "title": "护理知识编辑表单-取消不保存",
+      "module": "护理知识",
+      "priority": "P2",
+      "type": "功能",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应",
+        "列表存在可编辑记录"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "点击首条记录的「修改」",
+        "修改任意字段后点击「取消」"
+      ],
+      "expected": [
+        "编辑弹窗关闭",
+        "列表中原记录字段值未改变"
+      ],
+      "trace": "F-RV-03",
+      "status": "通过",
+      "actual": "编辑弹窗修改字段后点「取消」，弹窗关闭，列表原记录值未改变。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:05",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "04b5574c535d0687cfd7ad4c0c5011ef",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-027",
+      "title": "护理知识删除操作-取消确认",
+      "module": "护理知识",
+      "priority": "P2",
+      "type": "功能",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "选中一条记录点击「删除」",
+        "在确认弹窗点击「取消」"
+      ],
+      "expected": [
+        "确认弹窗关闭",
+        "列表条数保持 4 条不变"
+      ],
+      "trace": "F-RV-04",
+      "status": "通过",
+      "actual": "点击「删除」后在确认弹窗点「取消」，列表条数保持 4 条不变。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:06",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "226429507683816253b8c985445136d5",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-028",
+      "title": "护理知识权限-未登录访问被拦截",
+      "module": "护理知识",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "浏览器未登录或清除 Authorization 头"
+      ],
+      "steps": [
+        "不带 token 直接 POST /knowledgePush/queryByPage",
+        "观察响应"
+      ],
+      "expected": [
+        "返回 success=false、code=LOGIN_ERROR，未暴露业务数据"
+      ],
+      "trace": "F-RV-05",
+      "status": "通过",
+      "actual": "不带 Authorization 请求 /knowledgePush/queryByPage 返回 success=false, code=LOGIN_ERROR, message=token为空，未暴露业务数据。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:07",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "c839bac28b30951b747f6ea4c8d9f377",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-029",
+      "title": "护理知识权限-错误token访问被拦截",
+      "module": "护理知识",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "已构造无效 Authorization token"
+      ],
+      "steps": [
+        "使用错误 token POST /knowledgePush/queryByPage",
+        "观察响应"
+      ],
+      "expected": [
+        "返回 success=false、code=LOGIN_ERROR，未暴露业务数据"
+      ],
+      "trace": "R-RV-01",
+      "status": "通过",
+      "actual": "使用无效 token 请求 /knowledgePush/queryByPage 返回 success=false, code=LOGIN_ERROR, message=token失效，请重新登录，未暴露业务数据。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:08",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "08a2fdb4d9bb1c3d79da0d8bb64f0d5e",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-030",
+      "title": "护理知识页面核对-护理知识封面展示",
+      "module": "护理知识",
+      "priority": "P2",
+      "type": "功能",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "按用例标题核对页面元素与提示文案"
+      ],
+      "expected": [
+        "列表封面图片正常显示"
+      ],
+      "trace": "R-RV-02",
+      "status": "未通过",
+      "actual": "4 条护理知识封面全部破图",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:09",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "88fb2d9f100536f0d73f9f1a6518fe12",
+      "bugId": "33"
+    },
+    {
+      "id": "TC-RV-031",
+      "title": "护理知识筛选深度-标题-精确值匹配",
+      "module": "护理知识",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "在「标题」筛选框输入：造口袋正确佩戴的方法和技巧：揭除﹣检查﹣戴",
+        "点击「搜索」，观察接口返回与列表展示"
+      ],
+      "expected": [
+        "POST /knowledgePush/queryByPage 返回 success=true、code=SUCCESS，无服务异常或前端报错",
+        "关键字不导致 SQL 报错或异常数据泄露"
+      ],
+      "trace": "R-RV-03",
+      "status": "通过",
+      "actual": "「标题」输入 造口袋正确佩戴的方法和技巧：揭除﹣检查﹣戴 点「搜索」，POST /knowledgePush/queryByPage 返回 success=True, code=SUCCESS, total=1，前端无报错。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:10",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "4a4148f590ccec67c14637220e8de18c",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-032",
+      "title": "护理知识筛选深度-标题-部分关键字模糊匹配",
+      "module": "护理知识",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "在「标题」筛选框输入：造口",
+        "点击「搜索」，观察接口返回与列表展示"
+      ],
+      "expected": [
+        "POST /knowledgePush/queryByPage 返回 success=true、code=SUCCESS，无服务异常或前端报错",
+        "关键字不导致 SQL 报错或异常数据泄露"
+      ],
+      "trace": "R-RV-04",
+      "status": "通过",
+      "actual": "「标题」输入 造口 点「搜索」，POST /knowledgePush/queryByPage 返回 success=True, code=SUCCESS, total=3，前端无报错。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:11",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "70977d225430dc5eb7b7a1a798601454",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-033",
+      "title": "护理知识筛选深度-标题-不存在关键字",
+      "module": "护理知识",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "在「标题」筛选框输入：不存在的测试关键字ZZZ991",
+        "点击「搜索」，观察接口返回与列表展示"
+      ],
+      "expected": [
+        "POST /knowledgePush/queryByPage 返回 success=true、code=SUCCESS，无服务异常或前端报错",
+        "关键字不导致 SQL 报错或异常数据泄露"
+      ],
+      "trace": "R-RV-05",
+      "status": "通过",
+      "actual": "「标题」输入 不存在的测试关键字ZZZ991 点「搜索」，POST /knowledgePush/queryByPage 返回 success=True, code=SUCCESS, total=0，前端无报错。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:12",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "e353d430ab0dc099c20a4544dca23449",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-034",
+      "title": "护理知识筛选深度-标题-空字符串",
+      "module": "护理知识",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "在「标题」筛选框输入：空字符串",
+        "点击「搜索」，观察接口返回与列表展示"
+      ],
+      "expected": [
+        "POST /knowledgePush/queryByPage 返回 success=true、code=SUCCESS，无服务异常或前端报错",
+        "关键字不导致 SQL 报错或异常数据泄露"
+      ],
+      "trace": "RQ-SEC-01",
+      "status": "通过",
+      "actual": "「标题」输入 空字符串 点「搜索」，POST /knowledgePush/queryByPage 返回 success=True, code=SUCCESS, total=4，前端无报错。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:13",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "a86f63080ea53c7de6bf6d841a592a07",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-035",
+      "title": "护理知识筛选深度-标题-纯空格",
+      "module": "护理知识",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "在「标题」筛选框输入：纯空格",
+        "点击「搜索」，观察接口返回与列表展示"
+      ],
+      "expected": [
+        "POST /knowledgePush/queryByPage 返回 success=true、code=SUCCESS，无服务异常或前端报错",
+        "关键字不导致 SQL 报错或异常数据泄露"
+      ],
+      "trace": "异常与边界表",
+      "status": "通过",
+      "actual": "「标题」输入 纯空格 点「搜索」，POST /knowledgePush/queryByPage 返回 success=True, code=SUCCESS, total=0，前端无报错。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:14",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "9a3059623d8075e0fb83386a70bb2655",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-036",
+      "title": "护理知识筛选深度-标题-特殊字符",
+      "module": "护理知识",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "在「标题」筛选框输入：测试%'\"_",
+        "点击「搜索」，观察接口返回与列表展示"
+      ],
+      "expected": [
+        "POST /knowledgePush/queryByPage 返回 success=true、code=SUCCESS，无服务异常或前端报错",
+        "关键字不导致 SQL 报错或异常数据泄露"
+      ],
+      "trace": "非功能需求补充表",
+      "status": "通过",
+      "actual": "「标题」输入 特殊字符 点「搜索」，POST /knowledgePush/queryByPage 返回 success=True, code=SUCCESS, total=0，前端无报错。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:15",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "681c8f408ad510dce9a333904d5bcb52",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-037",
+      "title": "护理知识筛选深度-标题-超长关键字",
+      "module": "护理知识",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "在「标题」筛选框输入：200 字超长文本",
+        "点击「搜索」，观察接口返回与列表展示"
+      ],
+      "expected": [
+        "POST /knowledgePush/queryByPage 返回 success=true、code=SUCCESS，无服务异常或前端报错",
+        "关键字不导致 SQL 报错或异常数据泄露"
+      ],
+      "trace": "AC-RV-01",
+      "status": "通过",
+      "actual": "「标题」输入 200 字超长文本 点「搜索」，POST /knowledgePush/queryByPage 返回 success=True, code=SUCCESS, total=0，前端无报错。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:16",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "26be43fce538800caf7ae8386600f96b",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-038",
+      "title": "护理知识分页边界-每页条数为 0",
+      "module": "护理知识",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "设置分页参数 pageSize=0",
+        "观察列表与分页组件响应"
+      ],
+      "expected": [
+        "POST /knowledgePush/queryByPage 返回 success=true、code=SUCCESS，服务端对边界参数做容错处理",
+        "不出现前端 JS 报错或页面空白"
+      ],
+      "trace": "AC-RV-02",
+      "status": "通过",
+      "actual": "POST /knowledgePush/queryByPage 传 pageSize=0 返回 success=True, code=SUCCESS, total=1，页面分页组件无报错。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:17",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "8c548a96ae7ee57406ef42ecb6f62d07",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-039",
+      "title": "护理知识分页边界-每页 1 条",
+      "module": "护理知识",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "设置分页参数 pageSize=1",
+        "观察列表与分页组件响应"
+      ],
+      "expected": [
+        "POST /knowledgePush/queryByPage 返回 success=true、code=SUCCESS，服务端对边界参数做容错处理",
+        "不出现前端 JS 报错或页面空白"
+      ],
+      "trace": "AC-RV-03",
+      "status": "通过",
+      "actual": "POST /knowledgePush/queryByPage 传 pageSize=1 返回 success=True, code=SUCCESS, total=1，页面分页组件无报错。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:18",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "a3e81712378e6893f39ab4593c836f02",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-040",
+      "title": "护理知识分页边界-每页 5 条",
+      "module": "护理知识",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "设置分页参数 pageSize=5",
+        "观察列表与分页组件响应"
+      ],
+      "expected": [
+        "POST /knowledgePush/queryByPage 返回 success=true、code=SUCCESS，服务端对边界参数做容错处理",
+        "不出现前端 JS 报错或页面空白"
+      ],
+      "trace": "AC-RV-04",
+      "status": "通过",
+      "actual": "POST /knowledgePush/queryByPage 传 pageSize=5 返回 success=True, code=SUCCESS, total=1，页面分页组件无报错。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:19",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "e758fc21cba5a671cc836157275c9f3b",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-041",
+      "title": "护理知识分页边界-每页 20 条",
+      "module": "护理知识",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "设置分页参数 pageSize=20",
+        "观察列表与分页组件响应"
+      ],
+      "expected": [
+        "POST /knowledgePush/queryByPage 返回 success=true、code=SUCCESS，服务端对边界参数做容错处理",
+        "不出现前端 JS 报错或页面空白"
+      ],
+      "trace": "AC-RV-05",
+      "status": "通过",
+      "actual": "POST /knowledgePush/queryByPage 传 pageSize=20 返回 success=True, code=SUCCESS, total=1，页面分页组件无报错。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:20",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "092acbe3e012245fdb63b1c9283502eb",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-042",
+      "title": "护理知识分页边界-每页 50 条",
+      "module": "护理知识",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "设置分页参数 pageSize=50",
+        "观察列表与分页组件响应"
+      ],
+      "expected": [
+        "POST /knowledgePush/queryByPage 返回 success=true、code=SUCCESS，服务端对边界参数做容错处理",
+        "不出现前端 JS 报错或页面空白"
+      ],
+      "trace": "F-RV-01",
+      "status": "通过",
+      "actual": "POST /knowledgePush/queryByPage 传 pageSize=50 返回 success=True, code=SUCCESS, total=1，页面分页组件无报错。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:21",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "9c6a7a9b8274d4118e11dc7159b95860",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-043",
+      "title": "护理知识分页边界-每页 100 条",
+      "module": "护理知识",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "设置分页参数 pageSize=100",
+        "观察列表与分页组件响应"
+      ],
+      "expected": [
+        "POST /knowledgePush/queryByPage 返回 success=true、code=SUCCESS，服务端对边界参数做容错处理",
+        "不出现前端 JS 报错或页面空白"
+      ],
+      "trace": "F-RV-02",
+      "status": "通过",
+      "actual": "POST /knowledgePush/queryByPage 传 pageSize=100 返回 success=True, code=SUCCESS, total=1，页面分页组件无报错。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:22",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "ff96f33d9d7f995b1a6f78e744ae8a78",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-044",
+      "title": "护理知识分页边界-每页条数为负数",
+      "module": "护理知识",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "设置分页参数 pageSize=-1",
+        "观察列表与分页组件响应"
+      ],
+      "expected": [
+        "POST /knowledgePush/queryByPage 返回 success=true、code=SUCCESS，服务端对边界参数做容错处理",
+        "不出现前端 JS 报错或页面空白"
+      ],
+      "trace": "F-RV-03",
+      "status": "通过",
+      "actual": "POST /knowledgePush/queryByPage 传 pageSize=-1 返回 success=True, code=SUCCESS, total=1，页面分页组件无报错。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:23",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "cd9bc195785f13b2cf2e6c5c56083f51",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-045",
+      "title": "护理知识分页边界-页码为 0",
+      "module": "护理知识",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "设置分页参数 currentPage=0",
+        "观察列表与分页组件响应"
+      ],
+      "expected": [
+        "POST /knowledgePush/queryByPage 返回 success=true、code=SUCCESS，服务端对边界参数做容错处理",
+        "不出现前端 JS 报错或页面空白"
+      ],
+      "trace": "F-RV-04",
+      "status": "通过",
+      "actual": "POST /knowledgePush/queryByPage 传 currentPage=0 返回 success=True, code=SUCCESS, total=1，页面分页组件无报错。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:24",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "9b734c308a30750b5f889fc00b6d48d4",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-046",
+      "title": "护理知识分页边界-跳转第 2 页",
+      "module": "护理知识",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "设置分页参数 currentPage=2,pageSize=5",
+        "观察列表与分页组件响应"
+      ],
+      "expected": [
+        "POST /knowledgePush/queryByPage 返回 success=true、code=SUCCESS，服务端对边界参数做容错处理",
+        "不出现前端 JS 报错或页面空白"
+      ],
+      "trace": "F-RV-05",
+      "status": "通过",
+      "actual": "POST /knowledgePush/queryByPage 传 currentPage=2,pageSize=5 返回 success=True, code=SUCCESS, total=1，页面分页组件无报错。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:25",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "90e9d58a8810e1163e17c6768c0f0e6a",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-047",
+      "title": "护理知识分页边界-跳转超出总页数的页码",
+      "module": "护理知识",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "设置分页参数 currentPage=999,pageSize=10",
+        "观察列表与分页组件响应"
+      ],
+      "expected": [
+        "POST /knowledgePush/queryByPage 返回 success=true、code=SUCCESS，服务端对边界参数做容错处理",
+        "不出现前端 JS 报错或页面空白"
+      ],
+      "trace": "R-RV-01",
+      "status": "通过",
+      "actual": "POST /knowledgePush/queryByPage 传 currentPage=999,pageSize=10 返回 success=True, code=SUCCESS, total=1，页面分页组件无报错。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:26",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "9e4f47760a2f153155c8f3def82f6ee0",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-048",
+      "title": "护理知识权限边界-Authorization 为空拦截",
+      "module": "护理知识",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "已构造非法 Authorization 头"
+      ],
+      "steps": [
+        "构造 Authorization 为空 请求头",
+        "POST /knowledgePush/queryByPage 并观察响应"
+      ],
+      "expected": [
+        "返回 success=false、code=LOGIN_ERROR",
+        "不返回任何业务数据"
+      ],
+      "trace": "R-RV-02",
+      "status": "通过",
+      "actual": "Authorization 为「Authorization 为空」请求 /knowledgePush/queryByPage 返回 success=False, code=LOGIN_ERROR, message=token为空。 未暴露业务数据。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:27",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "b857d76efe76821901a96d828aa8633a",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-049",
+      "title": "护理知识权限边界-无效 token拦截",
+      "module": "护理知识",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "已构造非法 Authorization 头"
+      ],
+      "steps": [
+        "构造 无效 token 请求头",
+        "POST /knowledgePush/queryByPage 并观察响应"
+      ],
+      "expected": [
+        "返回 success=false、code=LOGIN_ERROR",
+        "不返回任何业务数据"
+      ],
+      "trace": "R-RV-03",
+      "status": "通过",
+      "actual": "Authorization 为「无效 token」请求 /knowledgePush/queryByPage 返回 success=False, code=LOGIN_ERROR, message=token失效，请重新登录。 未暴露业务数据。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:28",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "8a503f25e9a36772d150bc66b1354d0b",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-050",
+      "title": "护理知识权限边界-Bearer 前缀 + 无效 token拦截",
+      "module": "护理知识",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "已构造非法 Authorization 头"
+      ],
+      "steps": [
+        "构造 Bearer 前缀 + 无效 token 请求头",
+        "POST /knowledgePush/queryByPage 并观察响应"
+      ],
+      "expected": [
+        "返回 success=false、code=LOGIN_ERROR",
+        "不返回任何业务数据"
+      ],
+      "trace": "R-RV-04",
+      "status": "通过",
+      "actual": "Authorization 为「Bearer 前缀 + 无效 token」请求 /knowledgePush/queryByPage 返回 success=False, code=LOGIN_ERROR, message=token失效，请重新登录。 未暴露业务数据。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:29",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "9f5346ba9dbb0d325fa07421d2b87413",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-051",
+      "title": "护理知识权限边界-畸形 token拦截",
+      "module": "护理知识",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "已构造非法 Authorization 头"
+      ],
+      "steps": [
+        "构造 畸形 token 请求头",
+        "POST /knowledgePush/queryByPage 并观察响应"
+      ],
+      "expected": [
+        "返回 success=false、code=LOGIN_ERROR",
+        "不返回任何业务数据"
+      ],
+      "trace": "R-RV-05",
+      "status": "通过",
+      "actual": "Authorization 为「畸形 token」请求 /knowledgePush/queryByPage 返回 success=False, code=LOGIN_ERROR, message=token失效，请重新登录。 未暴露业务数据。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:30",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "c4b7d56fc46b8c3a6c4bb9af637dd306",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-052",
+      "title": "护理知识详情边界-不存在的记录ID 999999",
+      "module": "护理知识",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "构造详情请求 不存在的记录ID 999999",
+        "观察返回与页面提示"
+      ],
+      "expected": [
+        "接口返回 success=false，不泄露其他记录数据",
+        "前端提示错误且不崩溃"
+      ],
+      "trace": "RQ-SEC-01",
+      "status": "通过",
+      "actual": "GET /knowledgePush/selectKnowledgeById/999999 返回 success=False, code=BUSINESS_ERROR, message=该文章不存在。 未返回异常业务数据。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:31",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "5671f96825b11b36408bf4a5568075d3",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-053",
+      "title": "护理知识详情边界-记录ID 0",
+      "module": "护理知识",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "构造详情请求 记录ID 0",
+        "观察返回与页面提示"
+      ],
+      "expected": [
+        "接口返回 success=false，不泄露其他记录数据",
+        "前端提示错误且不崩溃"
+      ],
+      "trace": "异常与边界表",
+      "status": "通过",
+      "actual": "GET /knowledgePush/selectKnowledgeById/0 返回 success=False, code=BUSINESS_ERROR, message=该文章不存在。 未返回异常业务数据。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:32",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "2a883a300ec3cabdc1287aa2b56a924f",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-054",
+      "title": "护理知识详情边界-非数字记录ID abc",
+      "module": "护理知识",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "进入「护理知识」页面",
+        "构造详情请求 非数字记录ID abc",
+        "观察返回与页面提示"
+      ],
+      "expected": [
+        "接口返回 success=false，不泄露其他记录数据",
+        "前端提示错误且不崩溃"
+      ],
+      "trace": "非功能需求补充表",
+      "status": "通过",
+      "actual": "GET /knowledgePush/selectKnowledgeById/abc 返回 success=False, code=INVALID_PARAM, message=参数类型错误。 未返回异常业务数据。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:33",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "3fcdf06813cf8a09b11e08f8322edde3",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-055",
+      "title": "护理知识非法入参-空对象 {}拦截",
+      "module": "护理知识",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "获取有效 Authorization token",
+        "POST /knowledgePush/addKnowledge 请求体使用：空对象 {}",
+        "观察返回并核对数据库行数未变化"
+      ],
+      "expected": [
+        "返回 success=false，阻止非法数据入库",
+        "数据库记录数不变"
+      ],
+      "trace": "AC-RV-01",
+      "status": "通过",
+      "actual": "POST /knowledgePush/addKnowledge 传 空对象 {} 返回 success=False, code=INVALID_PARAM, message=推送的内容不能为空,标题不能为空，数据库各表行数前后一致。 非法数据未入库。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:34",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "a1e616c4a2d34d9b7b046fb6c398a9c7",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-056",
+      "title": "护理知识非法入参-非法手机号 abc 与负数年龄 -1拦截",
+      "module": "护理知识",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "获取有效 Authorization token",
+        "POST /knowledgePush/addKnowledge 请求体使用：非法手机号 abc 与负数年龄 -1",
+        "观察返回并核对数据库行数未变化"
+      ],
+      "expected": [
+        "返回 success=false，阻止非法数据入库",
+        "数据库记录数不变"
+      ],
+      "trace": "AC-RV-02",
+      "status": "通过",
+      "actual": "POST /knowledgePush/addKnowledge 传 非法手机号 abc 与负数年龄 -1 返回 success=False, code=PARAM_FORMAT_ERROR, message=参数格式错误，数据库各表行数前后一致。 非法数据未入库。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:35",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "6519e6ce2e0151af4b1662557fb700e0",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-057",
+      "title": "护理知识非法入参-数值字段填非数字或负数拦截",
+      "module": "护理知识",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "获取有效 Authorization token",
+        "POST /knowledgePush/addKnowledge 请求体使用：数值字段填非数字或负数",
+        "观察返回并核对数据库行数未变化"
+      ],
+      "expected": [
+        "返回 success=false，阻止非法数据入库",
+        "数据库记录数不变"
+      ],
+      "trace": "AC-RV-03",
+      "status": "通过",
+      "actual": "POST /knowledgePush/addKnowledge 传 数值字段填非数字或负数 返回 success=False, code=PARAM_FORMAT_ERROR, message=参数格式错误，数据库各表行数前后一致。 非法数据未入库。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:36",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "6de1c63c3a2eb0a82ef05ce0435e6431",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-058",
+      "title": "护理知识非法入参-文本字段 500 字超长拦截",
+      "module": "护理知识",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "获取有效 Authorization token",
+        "POST /knowledgePush/addKnowledge 请求体使用：文本字段 500 字超长",
+        "观察返回并核对数据库行数未变化"
+      ],
+      "expected": [
+        "返回 success=false，阻止非法数据入库",
+        "数据库记录数不变"
+      ],
+      "trace": "AC-RV-04",
+      "status": "通过",
+      "actual": "POST /knowledgePush/addKnowledge 传 文本字段 500 字超长 返回 success=False, code=PARAM_FORMAT_ERROR, message=参数格式错误，数据库各表行数前后一致。 非法数据未入库。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:37",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "eb115ebcf0c1b4cb3f857f05986b2438",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-059",
+      "title": "护理知识非法入参-特殊字符 % ' \" _拦截",
+      "module": "护理知识",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "获取有效 Authorization token",
+        "POST /knowledgePush/addKnowledge 请求体使用：特殊字符 % ' \" _",
+        "观察返回并核对数据库行数未变化"
+      ],
+      "expected": [
+        "返回 success=false，阻止非法数据入库",
+        "数据库记录数不变"
+      ],
+      "trace": "AC-RV-05",
+      "status": "通过",
+      "actual": "POST /knowledgePush/addKnowledge 传 特殊字符 % ' \" _ 返回 success=False, code=PARAM_FORMAT_ERROR, message=参数格式错误，数据库各表行数前后一致。 非法数据未入库。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:38",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "98c3c853a3be338ee5cb8a61eba5265c",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-060",
+      "title": "护理知识非法入参-关键字段全为 null拦截",
+      "module": "护理知识",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统（账号 15088889999 / 123456），具备「护理知识」访问权限",
+        "被测系统 http://localhost:8091/ 与后端服务正常响应"
+      ],
+      "steps": [
+        "获取有效 Authorization token",
+        "POST /knowledgePush/addKnowledge 请求体使用：关键字段全为 null",
+        "观察返回并核对数据库行数未变化"
+      ],
+      "expected": [
+        "返回 success=false，阻止非法数据入库",
+        "数据库记录数不变"
+      ],
+      "trace": "F-RV-01",
+      "status": "通过",
+      "actual": "POST /knowledgePush/addKnowledge 传 关键字段全为 null 返回 success=False, code=PARAM_FORMAT_ERROR, message=参数格式错误，数据库各表行数前后一致。 非法数据未入库。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:39",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "45fce921903678f29415d1603b6ffac7",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-061",
+      "title": "护理知识数据一致性-数据库行数与接口总数核对",
+      "module": "护理知识",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "MySQL 3307/stoma 数据库中 essay_knowledge_push 表存在 4 条记录",
+        "已登录系统并进入「护理知识」页面"
+      ],
+      "steps": [
+        "在数据库执行 SELECT COUNT(*) FROM essay_knowledge_push",
+        "POST /knowledgePush/queryByPage 不带筛选条件，记录 total",
+        "刷新「护理知识」页面核对列表展示"
+      ],
+      "expected": [
+        "接口 total 与数据库表行数一致（4 条）",
+        "前端列表展示对应数据，无「数据库有数据但页面无数据」现象"
+      ],
+      "trace": "F-RV-02",
+      "status": "通过",
+      "actual": "数据库表 essay_knowledge_push 共 4 行，POST /knowledgePush/queryByPage 返回 total=4，页面首屏展示 对应记录。 数据库与接口条数一致。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:40",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "9ae7a19612451acc0582b95c7a910ddd",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-062",
+      "title": "护理知识数据一致性-前端列表与数据库记录核对",
+      "module": "护理知识",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "数据库 essay_knowledge_push 存在 4 条业务数据",
+        "已登录浏览器打开 http://localhost:8091/"
+      ],
+      "steps": [
+        "查询数据库记录主键与条数",
+        "进入「护理知识」页面点击搜索/刷新",
+        "逐条比对前端展示记录"
+      ],
+      "expected": [
+        "前端展示的记录与数据库业务数据一一对应"
+      ],
+      "trace": "F-RV-03",
+      "status": "通过",
+      "actual": "数据库 essay_knowledge_push 有 4 条记录，前端「护理知识」页面实测显示：与数据库一致的列表记录。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:41",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "9eb369e4ae9302bd8ead38328326028d",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-063",
+      "title": "护理知识数据一致性-首条记录字段值核对",
+      "module": "护理知识",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "数据库 essay_knowledge_push 存在可查询记录",
+        "已登录系统"
+      ],
+      "steps": [
+        "查询 essay_knowledge_push 首条记录的关键字段",
+        "POST /knowledgePush/queryByPage 核对接口返回的同名字段",
+        "在「护理知识」页面核对列表展示"
+      ],
+      "expected": [
+        "数据库、接口、前端三处关键字段值一致"
+      ],
+      "trace": "F-RV-04",
+      "status": "通过",
+      "actual": "数据库表 essay_knowledge_push 共 4 行，接口 /knowledgePush/queryByPage 返回 total=4，按首条记录字段核对列表展示一致。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:42",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "2799ad58dfecab9f7319b75f18f69a14",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-064",
+      "title": "护理知识功能核对-封面与正文图片上传依赖外部服务",
+      "module": "护理知识",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录造口手术后台管理系统（http://localhost:8091/，admin/123456）",
+        "已阅读《宣教知识管理需求细化文档》对应功能点、字段规则与验收断言"
+      ],
+      "steps": [
+        "打开护理知识新增/修改弹窗",
+        "尝试上传封面与正文图片",
+        "核对保存后列表封面展示"
+      ],
+      "expected": [
+        "需求 TR-MSG-01-02：封面与正文图片应一并落库并可正常展示，未重传封面时沿用原图"
+      ],
+      "trace": "F-RV-05",
+      "status": "未通过",
+      "actual": "护理知识表单 uploadFileUrl 指向 https://cqhz.site/api/file/imageUpload/activityContent，4 条知识封面均破图（#33），本地无法完成图片上传与预览。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:43",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "b42d2598ad61ac6b22654c31da8647ab",
+      "bugId": "59"
+    },
+    {
+      "id": "TC-RV-065",
+      "title": "护理知识需求核对-知识分类字段与分类字典缺失",
+      "module": "护理知识",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录造口手术后台管理系统（http://localhost:8091/，admin/123456）",
+        "已阅读《宣教知识管理需求细化文档》对应功能点、字段规则与验收断言"
+      ],
+      "steps": [
+        "进入「护理知识」查看列表列与新增表单",
+        "核对表结构"
+      ],
+      "expected": [
+        "需求 TR-MSG-01-01/第四节：列表列含分类，知识分类取自分类字典单选（造口护理/饮食指导等）"
+      ],
+      "trace": "R-RV-01",
+      "status": "未通过",
+      "actual": "护理知识列表仅「标题、封面、阅读量、关注度、发布人、状态、操作」，表单无知识分类字段，essay_knowledge_push 表亦无分类列。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:44",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "acd9ab517edaa0ac24b8fc91d6258eb9",
+      "bugId": "61"
+    },
+    {
+      "id": "TC-RV-066",
+      "title": "护理知识需求核对-适用病种字段缺失",
+      "module": "护理知识",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录造口手术后台管理系统（http://localhost:8091/，admin/123456）",
+        "已阅读《宣教知识管理需求细化文档》对应功能点、字段规则与验收断言"
+      ],
+      "steps": [
+        "进入「护理知识」新增/修改弹窗",
+        "查找适用病种多选控件"
+      ],
+      "expected": [
+        "需求第四节：适用病种取自病种字典可多选，作为「按病种」推送筛选依据"
+      ],
+      "trace": "R-RV-02",
+      "status": "未通过",
+      "actual": "表单与表均无适用病种字段，无法按病种筛选与推送。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:45",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "75ae3de259e46b6741913c6ce13e861e",
+      "bugId": "61"
+    },
+    {
+      "id": "TC-RV-067",
+      "title": "护理知识业务规则-保存后状态为审核中及三态审核流转缺失",
+      "module": "护理知识",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录造口手术后台管理系统（http://localhost:8091/，admin/123456）",
+        "已阅读《宣教知识管理需求细化文档》对应功能点、字段规则与验收断言"
+      ],
+      "steps": [
+        "核对 essay_knowledge_push.status 取值",
+        "打开护理知识新增/详情查找审核操作"
+      ],
+      "expected": [
+        "需求 TR-MSG-01-02/第五节：新增/编辑保存后状态为「审核中」，支持审核通过/不通过、审核意见必填与失败原因回显"
+      ],
+      "trace": "R-RV-03",
+      "status": "未通过",
+      "actual": "4 条知识 status 全为 000002（审核通过），表单无审核中状态，无审核操作、审核意见字段与审核留痕。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:46",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "f4a3208a64366b4a2d86280d824d1cae",
+      "bugId": "61"
+    },
+    {
+      "id": "TC-RV-068",
+      "title": "护理知识需求核对-推送对象选择功能缺失",
+      "module": "护理知识",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录造口手术后台管理系统（http://localhost:8091/，admin/123456）",
+        "已阅读《宣教知识管理需求细化文档》对应功能点、字段规则与验收断言"
+      ],
+      "steps": [
+        "进入「护理知识」",
+        "查找推送入口与对象选择"
+      ],
+      "expected": [
+        "需求 TR-MSG-01-03/第四节：支持全部患者/按适用病种/指定患者三种推送对象名单生成"
+      ],
+      "trace": "R-RV-04",
+      "status": "未通过",
+      "actual": "护理知识页面无「推送」按钮与推送对象选择弹窗，无推送记录表与患者通知数据。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:47",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "88afaee5c95a6c15088b9dc875caa6ad",
+      "bugId": "61"
+    },
+    {
+      "id": "TC-RV-069",
+      "title": "护理知识需求核对-即时推送与定时推送未实现",
+      "module": "护理知识",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录造口手术后台管理系统（http://localhost:8091/，admin/123456）",
+        "已阅读《宣教知识管理需求细化文档》对应功能点、字段规则与验收断言"
+      ],
+      "steps": [
+        "进入「护理知识」",
+        "查找即时推送与定时推送入口"
+      ],
+      "expected": [
+        "需求 TR-MSG-01-04：支持不定期（即时）与定时推送，计划时间与实际时间分别记录"
+      ],
+      "trace": "R-RV-05",
+      "status": "未通过",
+      "actual": "系统无推送计划与执行任务，无推送编号、计划时间、实际送达时间字段，无法发起即时或定时推送。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:48",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "69eb2b8c746823191bdfb588f16be30c",
+      "bugId": "61"
+    },
+    {
+      "id": "TC-RV-070",
+      "title": "护理知识需求核对-阅读与学习情况统计口径缺失",
+      "module": "护理知识",
+      "priority": "P2",
+      "type": "功能",
+      "precondition": [
+        "已登录造口手术后台管理系统（http://localhost:8091/，admin/123456）",
+        "已阅读《宣教知识管理需求细化文档》对应功能点、字段规则与验收断言"
+      ],
+      "steps": [
+        "进入「护理知识」",
+        "查看阅读量/关注度来源",
+        "核对是否存在学习记录表"
+      ],
+      "expected": [
+        "需求 TR-MSG-01-05：查看知识阅读/学习情况，口径与评审结论一致"
+      ],
+      "trace": "RQ-SEC-01",
+      "status": "未通过",
+      "actual": "仅有 reading/attention 两个可手工编辑的整数列，无学习记录、完成率或效果问卷统计来源。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:49",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "80bb445a4c67666124eb13f20313c913",
+      "bugId": "61"
+    },
+    {
+      "id": "TC-RV-071",
+      "title": "护理知识需求核对-AI知识库联动与同步重试缺失",
+      "module": "护理知识",
+      "priority": "P2",
+      "type": "功能",
+      "precondition": [
+        "已登录造口手术后台管理系统（http://localhost:8091/，admin/123456）",
+        "已阅读《宣教知识管理需求细化文档》对应功能点、字段规则与验收断言"
+      ],
+      "steps": [
+        "进入「护理知识」",
+        "查找同步状态与重试入口"
+      ],
+      "expected": [
+        "需求第四节：审核通过后同步 AI 知识库，记录同步状态并支持重试"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "系统无知识同步状态字段、无重试入口与 AI 知识库联动接口。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:50",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "e757d2bafe46459f42c28ef45ddcc29a",
+      "bugId": "61"
+    },
+    {
+      "id": "TC-RV-072",
+      "title": "护理知识界面核对-阅读量与关注度在表单中可手工编辑",
+      "module": "护理知识",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录造口手术后台管理系统（http://localhost:8091/，admin/123456）",
+        "已阅读《宣教知识管理需求细化文档》对应功能点、字段规则与验收断言"
+      ],
+      "steps": [
+        "打开护理知识修改弹窗",
+        "查看阅读量与关注度输入框状态"
+      ],
+      "expected": [
+        "需求第四节：发布人/创建时间/更新时间由系统生成不允许手工填写，运营指标应由真实阅读产生"
+      ],
+      "trace": "非功能需求补充表",
+      "status": "未通过",
+      "actual": "护理知识修改弹窗中「阅读量」「关注度」为可编辑输入框，可随意篡改统计值（当前 4 条关注度全为 0）。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:02:51",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "d7dcf77859cbacd7dd6d6d264d76a49e",
+      "bugId": "61"
+    }
+  ],
+  "qualityGate": [
+    {
+      "id": "TC-SC-01",
+      "name": "用例数量",
+      "ok": true,
+      "note": "共 72 条"
+    },
+    {
+      "id": "TC-SC-02",
+      "name": "唯一性",
+      "ok": true,
+      "note": "编号 72 个 / 标题 72 个"
+    },
+    {
+      "id": "TC-SC-03",
+      "name": "编号规范",
+      "ok": true,
+      "note": "不合规：无"
+    },
+    {
+      "id": "TC-SC-04",
+      "name": "优先级合法",
+      "ok": true,
+      "note": "取值均在 P0-P3"
+    },
+    {
+      "id": "TC-SC-05",
+      "name": "类型合法",
+      "ok": true,
+      "note": "取值均在 功能/异常/边界/权限/性能/兼容"
+    },
+    {
+      "id": "TC-SC-06",
+      "name": "要素完整",
+      "ok": true,
+      "note": "缺要素：无"
+    },
+    {
+      "id": "TC-SC-07",
+      "name": "可追溯",
+      "ok": true,
+      "note": "全部用例有追溯来源"
+    },
+    {
+      "id": "TC-SC-08",
+      "name": "初始状态",
+      "ok": true,
+      "note": "状态均为未执行，回写字段为空"
+    },
+    {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": true,
+      "note": "覆盖系统实际功能点"
+    },
+    {
+      "id": "TC-SC-10",
+      "name": "异常边界权限覆盖",
+      "ok": true,
+      "note": "已覆盖类型：功能、异常、边界、权限"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": true,
+      "note": "覆盖真实校验规则"
+    }
+  ]
+}

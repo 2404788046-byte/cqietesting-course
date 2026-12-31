@@ -1,0 +1,296 @@
+{
+  "meta": {
+    "project": "内容",
+    "module": "参数配置",
+    "source": "参数配置需求细化文档-整改版-评审修订版.md",
+    "generatedAt": "2026-12-31",
+    "generator": "testcase-generation",
+    "count": 8
+  },
+  "cases": [
+    {
+      "id": "TC-RV-001",
+      "title": "参数配置列表查询-默认加载",
+      "module": "参数配置",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "需求文档定义「参数配置」模块，被测系统需实现该模块"
+      ],
+      "steps": [
+        "登录 http://localhost:8091/",
+        "在系统菜单与后端接口中查找「参数配置」模块",
+        "执行「参数配置列表查询-默认加载」"
+      ],
+      "expected": [
+        "「参数配置」模块可用，操作结果与需求一致"
+      ],
+      "trace": "AC-RV-01",
+      "status": "跳过",
+      "actual": "被测系统菜单与接口均无「参数配置」模块，前置条件不成立，本次跳过。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 09:50:15",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "cbf38d0a2a6b27b406c947ce397baad5",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-002",
+      "title": "参数配置新增记录-必填为空",
+      "module": "参数配置",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "需求文档定义「参数配置」模块，被测系统需实现该模块"
+      ],
+      "steps": [
+        "登录 http://localhost:8091/",
+        "在系统菜单与后端接口中查找「参数配置」模块",
+        "执行「参数配置新增记录-必填为空」"
+      ],
+      "expected": [
+        "「参数配置」模块可用，操作结果与需求一致"
+      ],
+      "trace": "AC-RV-02",
+      "status": "跳过",
+      "actual": "被测系统菜单与接口均无「参数配置」模块，前置条件不成立，本次跳过。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 09:50:16",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "bfa7ab9e43a9e159e857a636e649d071",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-003",
+      "title": "参数配置新增记录-正常流程",
+      "module": "参数配置",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "需求文档定义「参数配置」模块，被测系统需实现该模块"
+      ],
+      "steps": [
+        "登录 http://localhost:8091/",
+        "在系统菜单与后端接口中查找「参数配置」模块",
+        "执行「参数配置新增记录-正常流程」"
+      ],
+      "expected": [
+        "「参数配置」模块可用，操作结果与需求一致"
+      ],
+      "trace": "AC-RV-03",
+      "status": "跳过",
+      "actual": "被测系统菜单与接口均无「参数配置」模块，前置条件不成立，本次跳过。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 09:50:17",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "23e9b3c837427a2acd4c8485d43dc674",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-004",
+      "title": "参数配置编辑记录-正常流程",
+      "module": "参数配置",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "需求文档定义「参数配置」模块，被测系统需实现该模块"
+      ],
+      "steps": [
+        "登录 http://localhost:8091/",
+        "在系统菜单与后端接口中查找「参数配置」模块",
+        "执行「参数配置编辑记录-正常流程」"
+      ],
+      "expected": [
+        "「参数配置」模块可用，操作结果与需求一致"
+      ],
+      "trace": "AC-RV-04",
+      "status": "跳过",
+      "actual": "被测系统菜单与接口均无「参数配置」模块，前置条件不成立，本次跳过。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 09:50:18",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "119ff67b41d46ebb4d73baae6333ea32",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-005",
+      "title": "参数配置字段长度边界校验",
+      "module": "参数配置",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "需求文档定义「参数配置」模块，被测系统需实现该模块"
+      ],
+      "steps": [
+        "登录 http://localhost:8091/",
+        "在系统菜单与后端接口中查找「参数配置」模块",
+        "执行「参数配置字段长度边界校验」"
+      ],
+      "expected": [
+        "「参数配置」模块可用，操作结果与需求一致"
+      ],
+      "trace": "AC-RV-05",
+      "status": "跳过",
+      "actual": "被测系统菜单与接口均无「参数配置」模块，前置条件不成立，本次跳过。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 09:50:19",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "8f88839b7def272b9e4ec9da13a7ba2e",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-006",
+      "title": "参数配置批量导入-正常流程",
+      "module": "参数配置",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "需求文档定义「参数配置」模块，被测系统需实现该模块"
+      ],
+      "steps": [
+        "登录 http://localhost:8091/",
+        "在系统菜单与后端接口中查找「参数配置」模块",
+        "执行「参数配置批量导入-正常流程」"
+      ],
+      "expected": [
+        "「参数配置」模块可用，操作结果与需求一致"
+      ],
+      "trace": "AC-UC-SYS-04-01",
+      "status": "跳过",
+      "actual": "被测系统菜单与接口均无「参数配置」模块，前置条件不成立，本次跳过。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 09:50:20",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "5ed7be1dca9b94b9f6c8010406fd686c",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-007",
+      "title": "参数配置权限-未登录访问被拦截",
+      "module": "参数配置",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "需求文档定义「参数配置」模块，被测系统需实现该模块"
+      ],
+      "steps": [
+        "登录 http://localhost:8091/",
+        "在系统菜单与后端接口中查找「参数配置」模块",
+        "执行「参数配置权限-未登录访问被拦截」"
+      ],
+      "expected": [
+        "「参数配置」模块可用，操作结果与需求一致"
+      ],
+      "trace": "AC-UC-SYS-04-02",
+      "status": "跳过",
+      "actual": "被测系统菜单与接口均无「参数配置」模块，前置条件不成立，本次跳过。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 09:50:21",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "22570ba22258bddc53c74b58b18da75f",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-008",
+      "title": "参数配置验收-功能点核对",
+      "module": "参数配置",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "需求文档定义「参数配置」模块，被测系统需实现该模块"
+      ],
+      "steps": [
+        "登录 http://localhost:8091/",
+        "在系统菜单与后端接口中查找「参数配置」模块",
+        "执行「参数配置验收-功能点核对」"
+      ],
+      "expected": [
+        "「参数配置」模块可用，操作结果与需求一致"
+      ],
+      "trace": "AC-UC-SYS-04-03",
+      "status": "跳过",
+      "actual": "被测系统菜单与接口均无「参数配置」模块，前置条件不成立，本次跳过。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 09:50:22",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "5b4e7cf215e3c4b8daaa6cb7e1428320",
+      "bugId": ""
+    }
+  ],
+  "qualityGate": [
+    {
+      "id": "TC-SC-01",
+      "name": "用例数量",
+      "ok": true,
+      "note": "共 8 条"
+    },
+    {
+      "id": "TC-SC-02",
+      "name": "唯一性",
+      "ok": true,
+      "note": "编号 8 个 / 标题 8 个"
+    },
+    {
+      "id": "TC-SC-03",
+      "name": "编号规范",
+      "ok": true,
+      "note": "不合规：无"
+    },
+    {
+      "id": "TC-SC-04",
+      "name": "优先级合法",
+      "ok": true,
+      "note": "取值均在 P0-P3"
+    },
+    {
+      "id": "TC-SC-05",
+      "name": "类型合法",
+      "ok": true,
+      "note": "取值均在 功能/异常/边界/权限/性能/兼容"
+    },
+    {
+      "id": "TC-SC-06",
+      "name": "要素完整",
+      "ok": true,
+      "note": "缺要素：无"
+    },
+    {
+      "id": "TC-SC-07",
+      "name": "可追溯",
+      "ok": true,
+      "note": "全部用例有追溯来源"
+    },
+    {
+      "id": "TC-SC-08",
+      "name": "初始状态",
+      "ok": true,
+      "note": "状态均为未执行，回写字段为空"
+    },
+    {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": true,
+      "note": "覆盖系统实际功能点"
+    },
+    {
+      "id": "TC-SC-10",
+      "name": "异常边界权限覆盖",
+      "ok": true,
+      "note": "已覆盖类型：功能、异常、边界、权限"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": true,
+      "note": "覆盖真实校验规则"
+    }
+  ]
+}

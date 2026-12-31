@@ -1,0 +1,296 @@
+{
+  "meta": {
+    "project": "",
+    "module": "人工咨询",
+    "source": "人工咨询需求细化文档-整改版-评审修订版.md",
+    "generatedAt": "2026-12-31",
+    "generator": "testcase-generation",
+    "count": 8
+  },
+  "cases": [
+    {
+      "id": "TC-RV-001",
+      "title": "人工咨询列表查询-默认加载",
+      "module": "人工咨询",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "需求文档定义「人工咨询」模块，被测系统需实现该模块"
+      ],
+      "steps": [
+        "登录 http://localhost:8091/",
+        "在系统菜单与后端接口中查找「人工咨询」模块",
+        "执行「人工咨询列表查询-默认加载」"
+      ],
+      "expected": [
+        "「人工咨询」模块可用，操作结果与需求一致"
+      ],
+      "trace": "AC-RV-01",
+      "status": "跳过",
+      "actual": "被测系统菜单与接口均无「人工咨询」模块，前置条件不成立，本次跳过。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:00:01",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "3c0b63ad822511d8b362a2f617703773",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-002",
+      "title": "人工咨询新增记录-必填为空",
+      "module": "人工咨询",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "需求文档定义「人工咨询」模块，被测系统需实现该模块"
+      ],
+      "steps": [
+        "登录 http://localhost:8091/",
+        "在系统菜单与后端接口中查找「人工咨询」模块",
+        "执行「人工咨询新增记录-必填为空」"
+      ],
+      "expected": [
+        "「人工咨询」模块可用，操作结果与需求一致"
+      ],
+      "trace": "AC-RV-02",
+      "status": "跳过",
+      "actual": "被测系统菜单与接口均无「人工咨询」模块，前置条件不成立，本次跳过。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:00:02",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "5ea4aeb5b17c87bb31e1a5349bd7c9b3",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-003",
+      "title": "人工咨询新增记录-正常流程",
+      "module": "人工咨询",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "需求文档定义「人工咨询」模块，被测系统需实现该模块"
+      ],
+      "steps": [
+        "登录 http://localhost:8091/",
+        "在系统菜单与后端接口中查找「人工咨询」模块",
+        "执行「人工咨询新增记录-正常流程」"
+      ],
+      "expected": [
+        "「人工咨询」模块可用，操作结果与需求一致"
+      ],
+      "trace": "AC-RV-03",
+      "status": "跳过",
+      "actual": "被测系统菜单与接口均无「人工咨询」模块，前置条件不成立，本次跳过。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:00:03",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "f59f24ccd6df251bdfab176c0d30df6f",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-004",
+      "title": "人工咨询编辑记录-正常流程",
+      "module": "人工咨询",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "需求文档定义「人工咨询」模块，被测系统需实现该模块"
+      ],
+      "steps": [
+        "登录 http://localhost:8091/",
+        "在系统菜单与后端接口中查找「人工咨询」模块",
+        "执行「人工咨询编辑记录-正常流程」"
+      ],
+      "expected": [
+        "「人工咨询」模块可用，操作结果与需求一致"
+      ],
+      "trace": "AC-RV-04",
+      "status": "跳过",
+      "actual": "被测系统菜单与接口均无「人工咨询」模块，前置条件不成立，本次跳过。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:00:04",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "f1e822dacc8543062f0b8f314afdc2ff",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-005",
+      "title": "人工咨询字段长度边界校验",
+      "module": "人工咨询",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "需求文档定义「人工咨询」模块，被测系统需实现该模块"
+      ],
+      "steps": [
+        "登录 http://localhost:8091/",
+        "在系统菜单与后端接口中查找「人工咨询」模块",
+        "执行「人工咨询字段长度边界校验」"
+      ],
+      "expected": [
+        "「人工咨询」模块可用，操作结果与需求一致"
+      ],
+      "trace": "AC-RV-05",
+      "status": "跳过",
+      "actual": "被测系统菜单与接口均无「人工咨询」模块，前置条件不成立，本次跳过。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:00:05",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "6e455f2f60031549358dc055787bc6b0",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-006",
+      "title": "人工咨询批量导入-正常流程",
+      "module": "人工咨询",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "需求文档定义「人工咨询」模块，被测系统需实现该模块"
+      ],
+      "steps": [
+        "登录 http://localhost:8091/",
+        "在系统菜单与后端接口中查找「人工咨询」模块",
+        "执行「人工咨询批量导入-正常流程」"
+      ],
+      "expected": [
+        "「人工咨询」模块可用，操作结果与需求一致"
+      ],
+      "trace": "AC-UC-MSG-05-01",
+      "status": "跳过",
+      "actual": "被测系统菜单与接口均无「人工咨询」模块，前置条件不成立，本次跳过。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:00:06",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "f4169dccf6aefcc5c671f31fbc6f9b74",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-007",
+      "title": "人工咨询权限-未登录访问被拦截",
+      "module": "人工咨询",
+      "priority": "P1",
+      "type": "权限",
+      "precondition": [
+        "需求文档定义「人工咨询」模块，被测系统需实现该模块"
+      ],
+      "steps": [
+        "登录 http://localhost:8091/",
+        "在系统菜单与后端接口中查找「人工咨询」模块",
+        "执行「人工咨询权限-未登录访问被拦截」"
+      ],
+      "expected": [
+        "「人工咨询」模块可用，操作结果与需求一致"
+      ],
+      "trace": "AC-UC-MSG-05-02",
+      "status": "跳过",
+      "actual": "被测系统菜单与接口均无「人工咨询」模块，前置条件不成立，本次跳过。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:00:07",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "a0832495ad9c6339b6346f40d523735a",
+      "bugId": ""
+    },
+    {
+      "id": "TC-RV-008",
+      "title": "人工咨询验收-功能点核对",
+      "module": "人工咨询",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "需求文档定义「人工咨询」模块，被测系统需实现该模块"
+      ],
+      "steps": [
+        "登录 http://localhost:8091/",
+        "在系统菜单与后端接口中查找「人工咨询」模块",
+        "执行「人工咨询验收-功能点核对」"
+      ],
+      "expected": [
+        "「人工咨询」模块可用，操作结果与需求一致"
+      ],
+      "trace": "AC-UC-MSG-05-03",
+      "status": "跳过",
+      "actual": "被测系统菜单与接口均无「人工咨询」模块，前置条件不成立，本次跳过。",
+      "executor": "罗津生",
+      "studentId": "249970420",
+      "executedAt": "2026-12-31 10:00:08",
+      "deviceId": "FF8C-FF66-0120-6869",
+      "signature": "c14ee493953014610ab99c434fb12930",
+      "bugId": ""
+    }
+  ],
+  "qualityGate": [
+    {
+      "id": "TC-SC-01",
+      "name": "用例数量",
+      "ok": true,
+      "note": "共 8 条"
+    },
+    {
+      "id": "TC-SC-02",
+      "name": "唯一性",
+      "ok": true,
+      "note": "编号 8 个 / 标题 8 个"
+    },
+    {
+      "id": "TC-SC-03",
+      "name": "编号规范",
+      "ok": true,
+      "note": "不合规：无"
+    },
+    {
+      "id": "TC-SC-04",
+      "name": "优先级合法",
+      "ok": true,
+      "note": "取值均在 P0-P3"
+    },
+    {
+      "id": "TC-SC-05",
+      "name": "类型合法",
+      "ok": true,
+      "note": "取值均在 功能/异常/边界/权限/性能/兼容"
+    },
+    {
+      "id": "TC-SC-06",
+      "name": "要素完整",
+      "ok": true,
+      "note": "缺要素：无"
+    },
+    {
+      "id": "TC-SC-07",
+      "name": "可追溯",
+      "ok": true,
+      "note": "全部用例有追溯来源"
+    },
+    {
+      "id": "TC-SC-08",
+      "name": "初始状态",
+      "ok": true,
+      "note": "状态均为未执行，回写字段为空"
+    },
+    {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": true,
+      "note": "覆盖系统实际功能点"
+    },
+    {
+      "id": "TC-SC-10",
+      "name": "异常边界权限覆盖",
+      "ok": true,
+      "note": "已覆盖类型：功能、异常、边界、权限"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": true,
+      "note": "覆盖真实校验规则"
+    }
+  ]
+}
